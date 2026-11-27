@@ -181,7 +181,7 @@ with aba_rel:
     if not st.session_state.vendas_realizadas:
         st.info("Nenhuma venda realizada até o momento.")
     else:
-        total_faturado = sum(v.calcular_total() for v in st.session_state.vendas_realizadas)
+        total_faturado = sum(v.calcular_valor_total() for v in st.session_state.vendas_realizadas)
         c1, c2 = st.columns(2)
         with c1:
             st.metric("Quantidade de vendas", len(st.session_state.vendas_realizadas))
